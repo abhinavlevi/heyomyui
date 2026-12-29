@@ -1,0 +1,27 @@
+.hy-streaming-text {
+  position: relative;
+  white-space: pre-wrap;
+}
+
+.hy-streaming-text__caret {
+  display: inline-block;
+  width: 0.5em;
+  height: 1em;
+  margin-left: 0.125em;
+  border-radius: 1px;
+  background-color: var(--hy-accent);
+  vertical-align: -0.125em;
+  animation: hy-caret-blink 1s steps(2, jump-none) infinite;
+}
+
+@keyframes hy-caret-blink {
+  to {
+    opacity: 0.2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hy-streaming-text__caret {
+    animation: none;
+  }
+}

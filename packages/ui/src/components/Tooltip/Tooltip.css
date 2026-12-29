@@ -1,0 +1,19 @@
+.hy-tooltip-content {
+  transform-origin: var(--radix-tooltip-content-transform-origin);
+  z-index: var(--hy-z-tooltip);
+  padding: var(--hy-space-1_5) var(--hy-space-2_5);
+  font-family: var(--hy-font-sans);
+  font-size: var(--hy-text-xs);
+  font-weight: var(--hy-font-weight-medium);
+  line-height: var(--hy-leading-snug);
+  color: var(--hy-fg-inverse);
+  background-color: var(--hy-fg-primary);
+  border-radius: var(--hy-radius-md);
+  box-shadow: var(--hy-shadow-md);
+  max-width: 18rem;
+  user-select: none;
+}
+
+.hy-tooltip-arrow {
+  fill: var(--hy-fg-primary);
+}

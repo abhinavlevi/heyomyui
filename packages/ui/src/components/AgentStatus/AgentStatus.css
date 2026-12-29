@@ -1,0 +1,96 @@
+.hy-agent-status {
+  --hy-glyph-cell: 4px;
+  --hy-glyph-color: var(--hy-accent-text);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hy-space-2);
+  font-family: var(--hy-font-sans);
+  font-size: var(--hy-text-sm);
+  font-weight: var(--hy-font-weight-medium);
+  color: var(--hy-fg-primary);
+}
+
+.hy-agent-status--sm {
+  --hy-glyph-cell: 3px;
+  font-size: var(--hy-text-xs);
+}
+
+.hy-agent-status--lg {
+  --hy-glyph-cell: 7px;
+  gap: var(--hy-space-3);
+  font-size: var(--hy-text-lg);
+}
+
+.hy-agent-status[data-state='idle'] {
+  --hy-glyph-color: var(--hy-fg-muted);
+}
+
+.hy-agent-status[data-state='waiting'] {
+  --hy-glyph-color: var(--hy-warning);
+}
+
+.hy-agent-status[data-state='done'] {
+  --hy-glyph-color: var(--hy-success);
+}
+
+.hy-agent-status[data-state='error'] {
+  --hy-glyph-color: var(--hy-danger);
+}
+
+.hy-agent-status__glyph {
+  display: grid;
+  grid-template-columns: repeat(3, var(--hy-glyph-cell));
+  gap: calc(var(--hy-glyph-cell) / 2);
+  flex-shrink: 0;
+}
+
+.hy-agent-status__glyph > span {
+  width: var(--hy-glyph-cell);
+  height: var(--hy-glyph-cell);
+  border-radius: 25%;
+  background-color: var(--hy-glyph-color);
+  opacity: 0.18;
+}
+
+.hy-agent-status__glyph > [data-lit] {
+  opacity: 1;
+}
+
+.hy-agent-status[data-state='thinking'] [data-lit],
+.hy-agent-status[data-state='searching'] [data-lit],
+.hy-agent-status[data-state='writing'] [data-lit] {
+  animation: hy-glyph-step 1.08s linear infinite;
+  animation-delay: calc(var(--hy-step) * 120ms - 1.08s);
+}
+
+.hy-agent-status[data-state='searching'] [data-lit] {
+  animation-duration: 0.96s;
+  animation-delay: calc(var(--hy-step) * 120ms - 0.96s);
+}
+
+.hy-agent-status[data-state='waiting'] [data-lit] {
+  animation: hy-glyph-breathe 1.6s ease-in-out infinite;
+}
+
+@keyframes hy-glyph-step {
+  0% {
+    opacity: 1;
+  }
+  55%,
+  100% {
+    opacity: 0.18;
+  }
+}
+
+@keyframes hy-glyph-breathe {
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hy-agent-status .hy-agent-status__glyph > [data-lit] {
+    animation: none;
+  }
+}

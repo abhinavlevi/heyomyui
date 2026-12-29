@@ -1,0 +1,75 @@
+.hy-progress {
+  --hy-progress-color: var(--hy-accent);
+  width: 100%;
+  font-family: var(--hy-font-sans);
+}
+
+.hy-progress--success {
+  --hy-progress-color: var(--hy-success);
+}
+
+.hy-progress--warning {
+  --hy-progress-color: var(--hy-warning);
+}
+
+.hy-progress--danger {
+  --hy-progress-color: var(--hy-danger);
+}
+
+.hy-progress__header {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--hy-space-3);
+  margin-bottom: var(--hy-space-2);
+  font-size: var(--hy-text-sm);
+  color: var(--hy-fg-secondary);
+}
+
+.hy-progress__value {
+  font-variant-numeric: tabular-nums;
+  color: var(--hy-fg-muted);
+}
+
+.hy-progress__track {
+  height: 0.5rem;
+  overflow: hidden;
+  border-radius: var(--hy-radius-full);
+  background-color: var(--hy-bg-muted);
+}
+
+.hy-progress--sm .hy-progress__track {
+  height: 0.25rem;
+}
+
+.hy-progress__bar {
+  height: 100%;
+  border-radius: inherit;
+  background-color: var(--hy-progress-color);
+  transform-origin: left center;
+  transition: transform var(--hy-duration-slow) var(--hy-ease-spring);
+}
+
+.hy-progress__bar--indeterminate {
+  width: 40%;
+  animation: hy-progress-slide 1.4s var(--hy-ease-standard) infinite;
+}
+
+@keyframes hy-progress-slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hy-progress__bar {
+    transition: none;
+  }
+  .hy-progress__bar--indeterminate {
+    width: 100%;
+    opacity: 0.5;
+    animation: none;
+  }
+}

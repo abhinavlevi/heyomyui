@@ -1,0 +1,70 @@
+{
+  "name": "@heyomyui/themes",
+  "version": "0.1.0",
+  "description": "Light and dark theming and SSR-safe ThemeProvider for heyomyui",
+  "license": "MIT",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    },
+    "./script": {
+      "import": {
+        "types": "./dist/script.d.mts",
+        "default": "./dist/script.mjs"
+      },
+      "require": {
+        "types": "./dist/script.d.ts",
+        "default": "./dist/script.js"
+      }
+    },
+    "./css": "./dist/themes.css",
+    "./themes.css": "./dist/themes.css"
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup && tsx scripts/build-css.ts",
+    "dev": "tsup --watch",
+    "lint": "eslint src",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@heyomyui/tokens": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": "^18.2.0 || ^19.0.0",
+    "react-dom": "^18.2.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "@heyomyui/eslint-config": "workspace:*",
+    "@heyomyui/tsconfig": "workspace:*",
+    "@testing-library/react": "^16.3.0",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "eslint": "^9.39.1",
+    "jsdom": "^26.1.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "tsup": "^8.5.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.9.3",
+    "vitest": "^3.1.1"
+  }
+}

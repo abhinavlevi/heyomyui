@@ -1,0 +1,121 @@
+.hy-dialog-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--hy-z-overlay);
+  background-color: var(--hy-overlay-backdrop);
+  backdrop-filter: blur(4px);
+}
+
+.hy-dialog-content {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: var(--hy-z-modal);
+  width: calc(100vw - 2rem);
+  max-width: 30rem;
+  max-height: calc(100vh - 2rem);
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  background-color: var(--hy-bg-elevated);
+  color: var(--hy-fg-primary);
+  border: 1px solid var(--hy-border-subtle);
+  border-radius: var(--hy-radius-xl);
+  box-shadow: var(--hy-shadow-xl);
+  padding: var(--hy-space-6);
+  font-family: var(--hy-font-sans);
+  outline: none;
+}
+
+.hy-dialog-content--sm {
+  max-width: 24rem;
+}
+
+.hy-dialog-content--lg {
+  max-width: 42rem;
+}
+
+.hy-dialog-content--xl {
+  max-width: 56rem;
+}
+
+.hy-dialog-content:has(> .hy-dialog-body) {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.hy-dialog-body {
+  flex: 1;
+  min-height: 0;
+  /* Room for focus rings, which the scroll area would otherwise clip. */
+  margin: 0 calc(var(--hy-space-6) * -1);
+  padding: var(--hy-space-1) var(--hy-space-6);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Clear of the close button. */
+.hy-dialog-content:has(> .hy-dialog-close) .hy-dialog-title {
+  padding-right: var(--hy-space-8);
+}
+
+.hy-dialog-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hy-space-1_5);
+  margin-bottom: var(--hy-space-4);
+}
+
+.hy-dialog-title {
+  margin: 0;
+  font-size: var(--hy-text-lg);
+  font-weight: var(--hy-font-weight-semibold);
+  line-height: var(--hy-leading-tight);
+  letter-spacing: var(--hy-tracking-tight);
+  color: var(--hy-fg-primary);
+}
+
+.hy-dialog-description {
+  margin: 0;
+  font-size: var(--hy-text-sm);
+  line-height: var(--hy-leading-normal);
+  color: var(--hy-fg-muted);
+}
+
+.hy-dialog-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--hy-space-2_5);
+  margin-top: var(--hy-space-6);
+}
+
+.hy-dialog-close {
+  position: absolute;
+  top: var(--hy-space-4);
+  right: var(--hy-space-4);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--hy-radius-md);
+  border: none;
+  background: transparent;
+  color: var(--hy-fg-muted);
+  cursor: pointer;
+  transition:
+    background-color var(--hy-duration-fast) var(--hy-ease-standard),
+    color var(--hy-duration-fast) var(--hy-ease-standard);
+}
+
+.hy-dialog-close:hover {
+  background-color: var(--hy-bg-subtle);
+  color: var(--hy-fg-primary);
+}
+
+.hy-dialog-close:focus-visible {
+  outline: none;
+  box-shadow: var(--hy-shadow-focus);
+}

@@ -1,0 +1,33 @@
+.hy-skeleton {
+  background-color: var(--hy-bg-muted);
+  animation: hy-skeleton-pulse 1.6s ease-in-out infinite;
+}
+
+.hy-skeleton--text {
+  height: 0.75em;
+  border-radius: var(--hy-radius-sm);
+}
+
+.hy-skeleton--rect {
+  height: 5rem;
+  border-radius: var(--hy-radius-lg);
+}
+
+.hy-skeleton--circle {
+  width: 2.5rem;
+  height: 2.5rem;
+  flex-shrink: 0;
+  border-radius: var(--hy-radius-full);
+}
+
+@keyframes hy-skeleton-pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hy-skeleton {
+    animation: none;
+  }
+}

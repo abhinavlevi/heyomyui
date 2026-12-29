@@ -1,0 +1,60 @@
+.hy-avatar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: var(--hy-radius-full);
+  background-color: var(--hy-bg-subtle);
+  border: 1px solid var(--hy-border-subtle);
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.hy-avatar--xs {
+  width: 1.5rem;
+  height: 1.5rem;
+  font-size: 0.625rem;
+}
+
+.hy-avatar--sm {
+  width: 2rem;
+  height: 2rem;
+  font-size: var(--hy-text-xs);
+}
+
+.hy-avatar--md {
+  width: 2.5rem;
+  height: 2.5rem;
+  font-size: var(--hy-text-sm);
+}
+
+.hy-avatar--lg {
+  width: 3rem;
+  height: 3rem;
+  font-size: var(--hy-text-md);
+}
+
+.hy-avatar--xl {
+  width: 4rem;
+  height: 4rem;
+  font-size: var(--hy-text-lg);
+}
+
+.hy-avatar__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hy-avatar__fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--hy-font-sans);
+  font-weight: var(--hy-font-weight-semibold);
+  color: var(--hy-fg-secondary);
+  background-color: var(--hy-bg-subtle);
+}

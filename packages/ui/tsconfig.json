@@ -1,0 +1,4 @@
+{
+  "extends": "@heyomyui/tsconfig/react-library.json",
+  "include": ["src", "scripts"]
+}

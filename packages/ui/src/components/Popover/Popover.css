@@ -1,0 +1,23 @@
+.hy-popover-content {
+  transform-origin: var(--radix-popover-content-transform-origin);
+  z-index: var(--hy-z-popover);
+  width: 18rem;
+  max-width: calc(100vw - 2rem);
+  max-height: var(--radix-popover-content-available-height, 100vh);
+  overflow-y: auto;
+  padding: var(--hy-space-4);
+  background-color: var(--hy-bg-elevated);
+  color: var(--hy-fg-primary);
+  border: 1px solid var(--hy-border-subtle);
+  border-radius: var(--hy-radius-lg);
+  box-shadow: var(--hy-shadow-lg);
+  font-family: var(--hy-font-sans);
+  font-size: var(--hy-text-sm);
+  outline: none;
+}
+
+.hy-popover-arrow {
+  fill: var(--hy-bg-elevated);
+  stroke: var(--hy-border-subtle);
+  stroke-width: 1px;
+}

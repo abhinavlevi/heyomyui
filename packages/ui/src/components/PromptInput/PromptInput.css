@@ -1,0 +1,71 @@
+.hy-prompt-input {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  border: 1px solid var(--hy-border-default);
+  border-radius: var(--hy-radius-xl);
+  background-color: var(--hy-bg-canvas);
+  box-shadow: var(--hy-shadow-xs);
+  font-family: var(--hy-font-sans);
+  transition:
+    border-color var(--hy-duration-fast) var(--hy-ease-standard),
+    box-shadow var(--hy-duration-fast) var(--hy-ease-standard);
+}
+
+.hy-prompt-input:has(.hy-prompt-input__field:focus) {
+  border-color: var(--hy-focus-ring);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--hy-focus-ring) 28%, transparent);
+}
+
+.hy-prompt-input[data-disabled] {
+  opacity: 0.6;
+}
+
+.hy-prompt-input__attachments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hy-space-2);
+  padding: var(--hy-space-3) var(--hy-space-3) 0;
+}
+
+.hy-prompt-input__field {
+  width: 100%;
+  max-height: 12rem;
+  padding: var(--hy-space-3) var(--hy-space-3_5) var(--hy-space-1);
+  overflow-y: auto;
+  border: none;
+  outline: none;
+  background: none;
+  color: var(--hy-fg-primary);
+  font: inherit;
+  font-size: var(--hy-text-sm);
+  line-height: var(--hy-leading-normal);
+  resize: none;
+}
+
+.hy-prompt-input__field::placeholder {
+  color: var(--hy-fg-muted);
+}
+
+/* iOS zooms the page when a focused field is smaller than 16px. */
+@media (pointer: coarse) {
+  .hy-prompt-input__field {
+    font-size: var(--hy-text-md);
+  }
+}
+
+.hy-prompt-input__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hy-space-2);
+  padding: var(--hy-space-2);
+}
+
+.hy-prompt-input__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--hy-space-1);
+  min-width: 0;
+}

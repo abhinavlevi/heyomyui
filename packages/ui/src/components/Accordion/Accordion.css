@@ -1,0 +1,96 @@
+.hy-accordion {
+  width: 100%;
+  font-family: var(--hy-font-sans);
+  border-top: 1px solid var(--hy-border-subtle);
+}
+
+.hy-accordion-item {
+  border-bottom: 1px solid var(--hy-border-subtle);
+}
+
+.hy-accordion-header {
+  display: flex;
+  margin: 0;
+}
+
+.hy-accordion-trigger {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hy-space-3);
+  padding: var(--hy-space-4) 0;
+  font-family: inherit;
+  font-size: var(--hy-text-sm);
+  font-weight: var(--hy-font-weight-medium);
+  color: var(--hy-fg-primary);
+  background: transparent;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  transition: color var(--hy-duration-fast) var(--hy-ease-standard);
+}
+
+.hy-accordion-trigger:hover {
+  color: var(--hy-accent-text);
+}
+
+.hy-accordion-trigger:focus-visible {
+  outline: none;
+  box-shadow: var(--hy-shadow-focus);
+  border-radius: var(--hy-radius-sm);
+}
+
+.hy-accordion-trigger[data-disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.hy-accordion-chevron {
+  flex-shrink: 0;
+  color: var(--hy-fg-muted);
+  transition: transform var(--hy-duration-normal) var(--hy-ease-standard);
+}
+
+.hy-accordion-trigger[data-state='open'] .hy-accordion-chevron {
+  transform: rotate(180deg);
+}
+
+.hy-accordion-content {
+  overflow: hidden;
+  font-size: var(--hy-text-sm);
+  line-height: var(--hy-leading-relaxed);
+  color: var(--hy-fg-secondary);
+}
+
+.hy-accordion-content[data-state='open'] {
+  animation: hy-accordion-open var(--hy-duration-normal) var(--hy-ease-spring);
+}
+
+.hy-accordion-content[data-state='closed'] {
+  animation: hy-accordion-close var(--hy-duration-fast) var(--hy-ease-standard);
+}
+
+@keyframes hy-accordion-open {
+  from {
+    height: 0;
+    opacity: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+
+@keyframes hy-accordion-close {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+    opacity: 0;
+  }
+}
+
+.hy-accordion-content__inner {
+  padding-bottom: var(--hy-space-4);
+}

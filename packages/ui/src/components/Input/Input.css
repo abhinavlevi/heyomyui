@@ -1,0 +1,121 @@
+.hy-input-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: auto;
+  font-family: var(--hy-font-sans);
+}
+
+.hy-input-wrap--full {
+  width: 100%;
+}
+
+.hy-input {
+  width: 100%;
+  font-family: inherit;
+  color: var(--hy-fg-primary);
+  background-color: var(--hy-bg-canvas);
+  border: 1px solid var(--hy-border-default);
+  border-radius: var(--hy-radius-md);
+  box-shadow: var(--hy-shadow-xs);
+  transition:
+    border-color var(--hy-duration-fast) var(--hy-ease-standard),
+    box-shadow var(--hy-duration-fast) var(--hy-ease-standard),
+    background-color var(--hy-duration-fast) var(--hy-ease-standard);
+}
+
+.hy-input::placeholder {
+  color: var(--hy-fg-muted);
+}
+
+.hy-input:hover:not(:disabled):not(:focus) {
+  border-color: var(--hy-border-strong);
+}
+
+.hy-input:focus {
+  outline: none;
+  border-color: var(--hy-accent);
+  box-shadow: var(--hy-shadow-focus);
+}
+
+.hy-input:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  background-color: var(--hy-bg-subtle);
+}
+
+.hy-input--invalid,
+.hy-input--invalid:hover:not(:disabled):not(:focus) {
+  border-color: var(--hy-danger);
+}
+
+.hy-input--invalid:focus {
+  border-color: var(--hy-danger);
+  box-shadow:
+    0 0 0 2px var(--hy-bg-canvas),
+    0 0 0 4px var(--hy-danger);
+}
+
+/* Sizes */
+.hy-input--sm {
+  height: 2rem;
+  padding-inline: var(--hy-space-2_5);
+  font-size: var(--hy-text-xs);
+  border-radius: var(--hy-radius-sm);
+}
+
+.hy-input--md {
+  height: 2.375rem;
+  padding-inline: var(--hy-space-3);
+  font-size: var(--hy-text-sm);
+}
+
+.hy-input--lg {
+  height: 2.75rem;
+  padding-inline: var(--hy-space-3_5);
+  font-size: var(--hy-text-md);
+  border-radius: var(--hy-radius-lg);
+}
+
+.hy-input--has-left {
+  padding-left: calc(var(--hy-space-3) + var(--hy-input-left, 1rem) + var(--hy-space-2));
+}
+
+.hy-input--has-right {
+  padding-right: calc(var(--hy-space-3) + var(--hy-input-right, 1rem) + var(--hy-space-2));
+}
+
+.hy-input__adornment {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--hy-fg-muted);
+  font-size: var(--hy-text-sm);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Clicks pass through icons to the input, but controls stay usable. */
+.hy-input__adornment :is(button, a) {
+  pointer-events: auto;
+}
+
+.hy-input__adornment .hy-icon-btn {
+  margin-inline: calc(var(--hy-space-2) * -1);
+}
+
+.hy-input__adornment--left {
+  left: var(--hy-space-3);
+}
+
+.hy-input__adornment--right {
+  right: var(--hy-space-3);
+}
+
+/* iOS zooms the page when a focused field is smaller than 16px. */
+@media (pointer: coarse) {
+  .hy-input {
+    font-size: var(--hy-text-md);
+  }
+}

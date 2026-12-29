@@ -1,0 +1,106 @@
+.hy-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes hy-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.hy-animate-spin {
+  animation: hy-spin 700ms linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hy-animate-spin {
+    animation-duration: 1.5s;
+  }
+}
+
+/* Components size correctly in apps without a CSS reset. No specificity, so it never wins a fight. */
+:where([class^='hy-'], [class*=' hy-']),
+:where([class^='hy-'], [class*=' hy-'])::before,
+:where([class^='hy-'], [class*=' hy-'])::after {
+  box-sizing: border-box;
+}
+
+/* Floating panels grow from the control that opened them. */
+.hy-menu-content,
+.hy-popover-content,
+.hy-select-content,
+.hy-tooltip-content {
+  animation: hy-panel-in var(--hy-duration-fast) var(--hy-ease-spring);
+}
+
+.hy-menu-content[data-state='closed'],
+.hy-popover-content[data-state='closed'],
+.hy-tooltip-content[data-state='closed'] {
+  animation: hy-panel-out var(--hy-duration-instant) var(--hy-ease-accelerate) forwards;
+}
+
+.hy-dialog-overlay {
+  animation: hy-fade-in var(--hy-duration-normal) var(--hy-ease-standard);
+}
+
+.hy-dialog-content {
+  animation: hy-panel-in var(--hy-duration-normal) var(--hy-ease-spring);
+}
+
+.hy-dialog-overlay[data-state='closed'] {
+  animation: hy-fade-out var(--hy-duration-fast) var(--hy-ease-accelerate) forwards;
+}
+
+.hy-dialog-content[data-state='closed'] {
+  animation: hy-panel-out var(--hy-duration-fast) var(--hy-ease-accelerate) forwards;
+}
+
+@keyframes hy-panel-in {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+
+@keyframes hy-panel-out {
+  to {
+    opacity: 0;
+    scale: 0.98;
+  }
+}
+
+@keyframes hy-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes hy-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hy-menu-content,
+  .hy-popover-content,
+  .hy-select-content,
+  .hy-tooltip-content,
+  .hy-dialog-overlay,
+  .hy-dialog-content,
+  .hy-toast,
+  .hy-accordion-content {
+    animation: none !important;
+  }
+}

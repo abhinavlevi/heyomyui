@@ -1,0 +1,86 @@
+.hy-menu-content {
+  transform-origin: var(--radix-dropdown-menu-content-transform-origin);
+  /* Above modals, so menus work inside dialogs. */
+  z-index: var(--hy-z-popover);
+  max-height: var(--radix-dropdown-menu-content-available-height, 100vh);
+  max-width: calc(100vw - 2rem);
+  overflow-y: auto;
+  min-width: 12rem;
+  padding: var(--hy-space-1);
+  background-color: var(--hy-bg-elevated);
+  color: var(--hy-fg-primary);
+  border: 1px solid var(--hy-border-subtle);
+  border-radius: var(--hy-radius-lg);
+  box-shadow: var(--hy-shadow-lg);
+  font-family: var(--hy-font-sans);
+}
+
+.hy-menu-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--hy-space-2);
+  padding: var(--hy-space-1_5) var(--hy-space-2_5);
+  font-size: var(--hy-text-sm);
+  border-radius: var(--hy-radius-sm);
+  color: var(--hy-fg-primary);
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+}
+
+.hy-menu-item--inset {
+  padding-left: var(--hy-space-7);
+}
+
+.hy-menu-item[data-highlighted],
+.hy-menu-item[data-state='open'] {
+  background-color: var(--hy-accent-soft);
+  color: var(--hy-accent-text);
+}
+
+.hy-menu-item[data-disabled] {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.hy-menu-item--danger {
+  color: color-mix(in srgb, var(--hy-danger) 80%, var(--hy-fg-primary));
+}
+
+.hy-menu-item--danger[data-highlighted] {
+  background-color: var(--hy-danger-soft);
+  color: color-mix(in srgb, var(--hy-danger) 80%, var(--hy-fg-primary));
+}
+
+.hy-menu-item > svg {
+  flex-shrink: 0;
+}
+
+.hy-menu-indicator {
+  position: absolute;
+  left: var(--hy-space-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hy-menu-label {
+  padding: var(--hy-space-1_5) var(--hy-space-2_5);
+  font-size: var(--hy-text-xs);
+  font-weight: var(--hy-font-weight-semibold);
+  color: var(--hy-fg-muted);
+}
+
+.hy-menu-separator {
+  height: 1px;
+  margin: var(--hy-space-1) 0;
+  background-color: var(--hy-border-subtle);
+}
+
+.hy-menu-shortcut {
+  margin-left: auto;
+  font-size: var(--hy-text-xs);
+  font-family: var(--hy-font-mono);
+  color: var(--hy-fg-muted);
+}

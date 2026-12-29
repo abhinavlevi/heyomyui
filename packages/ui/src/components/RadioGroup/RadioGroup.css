@@ -1,0 +1,103 @@
+.hy-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hy-space-2_5);
+  font-family: var(--hy-font-sans);
+}
+
+.hy-radio-group--horizontal {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--hy-space-4);
+}
+
+.hy-radio-item-wrap {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--hy-space-2_5);
+}
+
+.hy-radio {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: var(--hy-radius-full);
+  position: relative;
+  border: 1px solid color-mix(in srgb, var(--hy-fg-muted) 75%, var(--hy-bg-canvas));
+  background-color: var(--hy-bg-canvas);
+  padding: 0;
+  margin-top: 1px;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition:
+    border-color var(--hy-duration-fast) var(--hy-ease-standard),
+    box-shadow var(--hy-duration-fast) var(--hy-ease-standard);
+}
+
+.hy-radio::after {
+  content: '';
+  position: absolute;
+  inset: -0.375rem;
+}
+
+.hy-radio:disabled + .hy-radio__text .hy-radio__label {
+  opacity: 0.6;
+}
+
+.hy-radio:disabled + .hy-radio__text .hy-radio__label {
+  cursor: not-allowed;
+}
+
+.hy-radio:hover:not(:disabled, [data-state='checked']) {
+  border-color: var(--hy-fg-secondary);
+}
+
+.hy-radio:focus-visible {
+  outline: none;
+  box-shadow: var(--hy-shadow-focus);
+}
+
+.hy-radio[data-state='checked'] {
+  border-color: var(--hy-accent);
+  border-width: 2px;
+}
+
+.hy-radio:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.hy-radio__indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hy-radio__indicator::after {
+  content: '';
+  display: block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: var(--hy-radius-full);
+  background-color: var(--hy-accent);
+}
+
+.hy-radio__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hy-radio__label {
+  font-size: var(--hy-text-sm);
+  font-weight: var(--hy-font-weight-medium);
+  color: var(--hy-fg-primary);
+  cursor: pointer;
+}
+
+.hy-radio__description {
+  font-size: var(--hy-text-xs);
+  color: var(--hy-fg-muted);
+}

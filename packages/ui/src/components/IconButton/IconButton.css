@@ -1,0 +1,28 @@
+.hy-icon-btn {
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.hy-icon-btn--xs {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: var(--hy-radius-sm);
+}
+
+.hy-icon-btn--sm {
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--hy-radius-sm);
+}
+
+.hy-icon-btn--md {
+  width: 2.375rem;
+  height: 2.375rem;
+  border-radius: var(--hy-radius-md);
+}
+
+.hy-icon-btn--lg {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--hy-radius-lg);
+}

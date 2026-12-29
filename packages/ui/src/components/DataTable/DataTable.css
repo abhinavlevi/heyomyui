@@ -1,0 +1,119 @@
+.hy-datatable {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hy-space-3);
+  width: 100%;
+  font-family: var(--hy-font-sans);
+}
+
+.hy-datatable-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hy-space-3);
+}
+
+.hy-datatable-search {
+  width: 100%;
+  max-width: 18rem;
+}
+
+.hy-datatable-scroll {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--hy-border-subtle);
+  border-radius: var(--hy-radius-xl);
+  background-color: var(--hy-bg-canvas);
+}
+
+.hy-datatable-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--hy-text-sm);
+  text-align: left;
+}
+
+.hy-datatable-th,
+.hy-datatable-td {
+  padding: var(--hy-space-3) var(--hy-space-4);
+  border-bottom: 1px solid var(--hy-border-subtle);
+  vertical-align: middle;
+}
+
+.hy-datatable-th {
+  background-color: var(--hy-bg-surface);
+  font-size: var(--hy-text-xs);
+  font-weight: var(--hy-font-weight-semibold);
+  color: var(--hy-fg-muted);
+  white-space: nowrap;
+}
+
+.hy-datatable-tr:last-child .hy-datatable-td {
+  border-bottom: none;
+}
+
+.hy-datatable-tr:hover .hy-datatable-td {
+  background-color: var(--hy-bg-surface);
+}
+
+.hy-datatable-sort-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hy-space-1_5);
+  border: none;
+  background: transparent;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.hy-datatable-sort-btn:hover {
+  color: var(--hy-fg-primary);
+}
+
+.hy-datatable-sort-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--hy-shadow-focus);
+  border-radius: var(--hy-radius-xs);
+}
+
+.hy-datatable-empty {
+  padding: var(--hy-space-8) var(--hy-space-4);
+  text-align: center;
+  color: var(--hy-fg-muted);
+  font-size: var(--hy-text-sm);
+}
+
+.hy-datatable-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hy-space-3);
+  font-size: var(--hy-text-xs);
+  color: var(--hy-fg-muted);
+}
+
+.hy-datatable-pagination {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hy-space-2);
+}
+
+.hy-datatable-tr[data-selected] .hy-datatable-td {
+  background-color: var(--hy-accent-soft);
+}
+
+.hy-datatable-table[aria-busy='true'] .hy-datatable-td {
+  opacity: 0.6;
+}
+
+.hy-datatable-td {
+  font-variant-numeric: tabular-nums;
+}
+
+.hy-datatable-reset {
+  margin-top: var(--hy-space-3);
+}
