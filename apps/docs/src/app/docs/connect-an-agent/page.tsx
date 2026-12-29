@@ -7,7 +7,7 @@ import { getGuideSource } from '@/lib/examples';
 import { pageMetadata } from '@/lib/site';
 
 export const metadata = pageMetadata({
-  title: 'Connect an agent',
+  title: 'React AI chat UI with streaming and tool approval',
   description:
     'Turn a stream of agent events into a React interface with reasoning, tool calls, approvals and streaming text. Works with any model or backend.',
   path: '/docs/connect-an-agent',

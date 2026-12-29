@@ -11,6 +11,7 @@ import {
   Citation,
   ContextMeter,
   DiffView,
+  DotChart,
   Input,
   Kbd,
   Progress,
@@ -24,6 +25,7 @@ import {
   Tabs,
   TabsList,
   TabsTrigger,
+  Terminal,
   ToolCall,
 } from '@heyomyui/ui';
 import { Pause, Play, Search } from 'lucide-react';
@@ -57,6 +59,16 @@ const ROWS: Piece[][] = [
         ]}
       />,
     ],
+    [
+      420,
+      <Terminal
+        key="terminal"
+        command="pnpm test"
+        exitCode={0}
+        duration={2300}
+        output={'\u001b[32m✓\u001b[0m invoices.test.ts\n\u001b[1;32m27 passed\u001b[0m\n'}
+      />,
+    ],
     [560, <DiffView key="diff" {...INVOICE_DIFF} contextLines={1} />],
     [
       320,
@@ -85,6 +97,18 @@ const ROWS: Piece[][] = [
         key="prompt"
         defaultValue="Summarize the open pull requests"
         toolbar={<Badge variant="outline">3 files</Badge>}
+      />,
+    ],
+    [
+      360,
+      <DotChart
+        key="chart"
+        label="Agent runs"
+        rows={6}
+        data={[12, 18, 16, 27, 34, 30, 41].map((value, day) => ({
+          label: `Day ${day + 1}`,
+          value,
+        }))}
       />,
     ],
     [220, <AgentStatus key="status" state="searching" size="lg" />],

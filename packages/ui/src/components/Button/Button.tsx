@@ -2,10 +2,10 @@
 
 import { Slot, Slottable } from '@radix-ui/react-slot';
 import { cva, type VariantProps } from 'class-variance-authority';
-import { Loader2 } from 'lucide-react';
 import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
 import { blockEvent } from '../../utils/blockEvent';
 import { cx } from '../../utils/cx';
+import { DotLoader } from '../../utils/DotLoader';
 
 export const buttonVariants = cva('hy-btn', {
   variants: {
@@ -62,7 +62,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     const blocked = loading || (asChild && Boolean(disabled));
     // The spinner takes the place of an existing icon, so the width does not jump.
     const spinnerAtEnd = Boolean(rightIcon && !leftIcon);
-    const spinner = <Loader2 size={16} className="hy-animate-spin" />;
+    const spinner = <DotLoader />;
     const start = loading && !spinnerAtEnd ? spinner : leftIcon;
     const end = loading && spinnerAtEnd ? spinner : rightIcon;
 

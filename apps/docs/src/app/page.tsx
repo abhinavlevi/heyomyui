@@ -13,6 +13,7 @@ import { InstallCommandPill } from '@/components/InstallCommandPill';
 import { JsonLd } from '@/components/JsonLd';
 import { PartsShowcase } from '@/components/PartsShowcase';
 import { ThemeStudio } from '@/components/ThemeStudio';
+import { AgentConsole } from '@/examples/guides/agent-console';
 import { COMPONENTS_META, getComponentMetaBySlug } from '@/data/components-meta';
 import { FAQ } from '@/data/faq';
 import { getGitHubCommunityData } from '@/lib/github';
@@ -81,6 +82,23 @@ export default async function HomePage() {
           <EventsToUi />
         </section>
 
+        <section className="hy-home-section">
+          <div className="hy-section-intro">
+            <h2 className="hy-section-title">See every agent at work</h2>
+            <p>
+              When several agents share a job, chat is not enough. Follow the handoffs, find the
+              slow step, and watch usage grow.{' '}
+              <Link className="hy-section-link" href="/docs/agent-dashboard">
+                Build this dashboard
+              </Link>
+              .
+            </p>
+          </div>
+          <div className="hy-preview-card">
+            <AgentConsole />
+          </div>
+        </section>
+
         <PartsShowcase />
 
         <section id="studio" className="hy-home-section">
@@ -109,14 +127,15 @@ export default async function HomePage() {
             <h2 className="hy-section-title">Your coding agent can read the docs too</h2>
             <p>
               Every component page is also plain Markdown, with props, examples and accessibility
-              notes. Point your agent at the index and it can look up the rest.
+              notes. Run <code className="hy-inline-code">npx heyomyui init</code> and your agent
+              can search and read them on its own.
             </p>
             <div className="hy-choice-row">
               <Button asChild size="sm" variant="secondary">
                 <a href="/llms.txt">Open llms.txt</a>
               </Button>
               <Button asChild size="sm" variant="ghost">
-                <a href="/llms-full.txt">Everything in one file</a>
+                <Link href="/docs/coding-agents">Connect your agent</Link>
               </Button>
             </div>
           </div>

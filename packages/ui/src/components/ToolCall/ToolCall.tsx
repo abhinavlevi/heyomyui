@@ -1,8 +1,9 @@
 'use client';
 
-import { Ban, Check, ChevronRight, CircleAlert, Clock, Hand, Loader2 } from 'lucide-react';
+import { Ban, Check, ChevronRight, CircleAlert, Clock, Hand } from 'lucide-react';
 import { forwardRef, useId, useState, type HTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../../utils/cx';
+import { DotLoader } from '../../utils/DotLoader';
 import { Button } from '../Button/Button';
 
 export type ToolCallStatus =
@@ -10,7 +11,7 @@ export type ToolCallStatus =
 
 const STATUS: Record<ToolCallStatus, { text: string; icon: ReactNode }> = {
   pending: { text: 'Queued', icon: <Clock size={14} /> },
-  running: { text: 'Running', icon: <Loader2 size={14} className="hy-animate-spin" /> },
+  running: { text: 'Running', icon: <DotLoader size={14} /> },
   'awaiting-approval': { text: 'Needs approval', icon: <Hand size={14} /> },
   success: { text: 'Done', icon: <Check size={14} /> },
   error: { text: 'Failed', icon: <CircleAlert size={14} /> },

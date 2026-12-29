@@ -11,8 +11,10 @@ export const progressVariants = cva('hy-progress', {
       warning: 'hy-progress--warning',
       danger: 'hy-progress--danger',
     },
+    /** `dots` splits the bar into cells, which reads well at larger widths. */
+    look: { solid: '', dots: 'hy-progress--dots' },
   },
-  defaultVariants: { size: 'md', tone: 'accent' },
+  defaultVariants: { size: 'md', tone: 'accent', look: 'solid' },
 });
 
 export interface ProgressProps
@@ -27,14 +29,14 @@ export interface ProgressProps
 }
 
 export const Progress = forwardRef<HTMLDivElement, ProgressProps>(
-  ({ className, label, value, max = 100, size, tone, showLabel = false, ...props }, ref) => {
+  ({ className, label, value, max = 100, size, tone, look, showLabel = false, ...props }, ref) => {
     const indeterminate = value === null;
     const safeMax = max > 0 ? max : 100;
     const clamped = indeterminate ? 0 : Math.min(Math.max(value, 0), safeMax);
     const percent = Math.round((clamped / safeMax) * 100);
 
     return (
-      <div ref={ref} className={cx(progressVariants({ size, tone }), className)} {...props}>
+      <div ref={ref} className={cx(progressVariants({ size, tone, look }), className)} {...props}>
         {showLabel ? (
           <div className="hy-progress__header" aria-hidden="true">
             <span>{label}</span>

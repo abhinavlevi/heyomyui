@@ -1,8 +1,25 @@
 {
   "name": "@heyomyui/animations",
   "version": "0.1.0",
-  "description": "Motion presets and reduced-motion-aware animation primitives for heyomyui",
+  "description": "Motion presets and reduced-motion-aware animation parts for heyomyui",
   "license": "MIT",
+  "keywords": [
+    "react",
+    "animation",
+    "motion",
+    "reduced-motion",
+    "heyomyui"
+  ],
+  "homepage": "https://github.com/abhinavlevi/heyomyui#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/abhinavlevi/heyomyui.git",
+    "directory": "packages/animations"
+  },
+  "bugs": "https://github.com/abhinavlevi/heyomyui/issues",
+  "publishConfig": {
+    "access": "public"
+  },
   "sideEffects": false,
   "exports": {
     ".": {

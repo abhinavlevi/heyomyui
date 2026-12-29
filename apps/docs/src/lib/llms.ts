@@ -12,10 +12,15 @@ import { SITE_URL } from './site';
 
 const ORIGIN = SITE_URL ?? '';
 
-const SETUP = `## Setup
+export const SETUP = `## Setup
+
+Use the package manager the project already uses:
 
 \`\`\`bash
+npm install @heyomyui/ui @heyomyui/themes
 pnpm add @heyomyui/ui @heyomyui/themes
+yarn add @heyomyui/ui @heyomyui/themes
+bun add @heyomyui/ui @heyomyui/themes
 \`\`\`
 
 \`\`\`tsx
@@ -98,7 +103,7 @@ const GUIDES = `## Guides\n\n${DOCS_LINKS.map(
   ({ href, label }) => `- [${label}](${ORIGIN}${href})`,
 ).join('\n')}`;
 
-const connectAgent = () => `# Connect an agent
+export const connectAgent = () => `# Connect an agent
 
 Stream one JSON event per line, fold each into state, and render that state.
 

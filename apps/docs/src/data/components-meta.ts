@@ -1,4 +1,5 @@
 import { AGENT_COMPONENTS_META, FOUNDATION_COMPONENTS_META } from './components-meta-agents';
+import { SIGNATURE_COMPONENTS_META } from './components-meta-signature';
 
 export interface PropDoc {
   name: string;
@@ -1038,9 +1039,12 @@ const CORE_COMPONENTS_META: ComponentMeta[] = [
 
 /** Ordered by category, so previous and next links match the sidebar. */
 export const COMPONENTS_META: ComponentMeta[] = COMPONENT_CATEGORIES.flatMap((category) =>
-  [...AGENT_COMPONENTS_META, ...CORE_COMPONENTS_META, ...FOUNDATION_COMPONENTS_META].filter(
-    (component) => component.category === category,
-  ),
+  [
+    ...AGENT_COMPONENTS_META,
+    ...SIGNATURE_COMPONENTS_META,
+    ...CORE_COMPONENTS_META,
+    ...FOUNDATION_COMPONENTS_META,
+  ].filter((component) => component.category === category),
 );
 
 export function getComponentMetaBySlug(slug: string): ComponentMeta | undefined {

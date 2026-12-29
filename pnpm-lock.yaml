@@ -162,6 +162,8 @@ importers:
         specifier: ^3.1.1
         version: 3.2.7(@types/node@22.20.8)(jsdom@26.1.0)(tsx@4.23.16)
 
+  packages/cli: {}
+
   packages/hooks:
     devDependencies:
       '@heyomyui/eslint-config':

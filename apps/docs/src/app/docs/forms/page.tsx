@@ -6,7 +6,7 @@ import { getGuideSource } from '@/lib/examples';
 import { pageMetadata } from '@/lib/site';
 
 export const metadata = pageMetadata({
-  title: 'Forms',
+  title: 'Accessible React forms',
   description:
     'Build accessible React forms with labels, help text, validation and errors that screen readers announce. No form library needed.',
   path: '/docs/forms',

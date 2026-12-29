@@ -14,10 +14,11 @@ import {
   getComponentMetaBySlug,
 } from '@/data/components-meta';
 import { GUIDANCE } from '@/data/guidance';
+import { SEARCH_TERMS } from '@/data/search-terms';
 import { getExamples } from '@/lib/examples';
 import { componentMarkdown } from '@/lib/llms';
 import { COMPONENT_SIZES, formatSize } from '@/lib/sizes';
-import { pageMetadata, SITE_URL } from '@/lib/site';
+import { pageMetadata, SITE_NAME, SITE_URL } from '@/lib/site';
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -29,7 +30,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const doc = getComponentMetaBySlug((await params).slug);
   if (!doc) return {};
   return pageMetadata({
-    title: `${doc.name}: React ${doc.category === 'AI & Agents' ? 'AI agent ' : ''}component`,
+    title: `${SEARCH_TERMS[doc.slug]!.title} Component`,
     description: `${doc.description} Live examples, props and keyboard support.`,
     path: `/components/${doc.slug}`,
     markdownPath: `/md/${doc.slug}`,
@@ -57,16 +58,30 @@ export default async function ComponentPage({ params }: PageProps) {
       {SITE_URL ? (
         <JsonLd
           data={{
-            '@type': 'BreadcrumbList',
-            itemListElement: [
-              ['Components', '/components'],
-              [doc.name, `/components/${doc.slug}`],
-            ].map(([name, path], index) => ({
-              '@type': 'ListItem',
-              position: index + 1,
-              name,
-              item: `${SITE_URL}${path}`,
-            })),
+            '@graph': [
+              {
+                '@type': 'TechArticle',
+                headline: SEARCH_TERMS[slug]!.title,
+                description: doc.description,
+                url: `${SITE_URL}/components/${slug}`,
+                image: `${SITE_URL}/components/${slug}/opengraph-image`,
+                keywords: [doc.name, ...SEARCH_TERMS[slug]!.terms].join(', '),
+                isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: SITE_URL },
+              },
+              {
+                '@type': 'BreadcrumbList',
+                itemListElement: [
+                  ['Home', ''],
+                  ['Components', '/components'],
+                  [doc.name, `/components/${slug}`],
+                ].map(([name, path], index) => ({
+                  '@type': 'ListItem',
+                  position: index + 1,
+                  name,
+                  item: `${SITE_URL}${path}`,
+                })),
+              },
+            ],
           }}
         />
       ) : null}
@@ -87,6 +102,7 @@ export default async function ComponentPage({ params }: PageProps) {
           </div>
         </div>
         <p className="hy-page-lead">{doc.description}</p>
+        <p className="hy-also">Also called: {SEARCH_TERMS[slug]!.terms.join(', ')}</p>
 
         <div className="hy-import">
           <CodeBlock title="Import" code={doc.importCode} />

@@ -104,3 +104,25 @@
     animation: none !important;
   }
 }
+
+.hy-dot-loader rect {
+  opacity: 0.2;
+  animation: hy-dot-loader 0.96s linear infinite;
+}
+
+@keyframes hy-dot-loader {
+  0% {
+    opacity: 1;
+  }
+  70%,
+  100% {
+    opacity: 0.2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hy-dot-loader rect {
+    opacity: 0.7;
+    animation-duration: 3s;
+  }
+}

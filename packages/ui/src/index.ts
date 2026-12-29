@@ -214,6 +214,41 @@ export {
 } from './components/Suggestions/Suggestions';
 export { ToolCall, type ToolCallProps, type ToolCallStatus } from './components/ToolCall/ToolCall';
 
+export {
+  AgentGraph,
+  type AgentGraphEdge,
+  type AgentGraphNode,
+  type AgentGraphProps,
+} from './components/AgentGraph/AgentGraph';
+export {
+  AgentQuestion,
+  type AgentQuestionAnswer,
+  type AgentQuestionOption,
+  type AgentQuestionProps,
+} from './components/AgentQuestion/AgentQuestion';
+export { DotChart, type DotChartPoint, type DotChartProps } from './components/DotChart/DotChart';
+export {
+  FileTree,
+  type FileTreeFile,
+  type FileTreeProps,
+  type FileTreeStatus,
+} from './components/FileTree/FileTree';
+export {
+  ModelPicker,
+  type ModelOption,
+  type ModelPickerProps,
+} from './components/ModelPicker/ModelPicker';
+export {
+  RunTimeline,
+  formatDuration,
+  type RunSpan,
+  type RunSpanKind,
+  type RunSpanStatus,
+  type RunTimelineProps,
+} from './components/RunTimeline/RunTimeline';
+export { Terminal, type TerminalProps } from './components/Terminal/Terminal';
+export { VoiceWave, type VoiceState, type VoiceWaveProps } from './components/VoiceWave/VoiceWave';
+
 export { Kbd, type KbdProps } from './components/Kbd/Kbd';
 export { Progress, progressVariants, type ProgressProps } from './components/Progress/Progress';
 export { Skeleton, skeletonVariants, type SkeletonProps } from './components/Skeleton/Skeleton';

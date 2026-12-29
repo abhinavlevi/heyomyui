@@ -1,0 +1,108 @@
+.hy-voice-wave {
+  --hy-wave-cell: 10px;
+  --hy-wave-rows: 9;
+  --hy-wave-color: var(--hy-accent-text);
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--hy-space-3);
+  max-width: 100%;
+  font-family: var(--hy-font-sans);
+  font-size: var(--hy-text-sm);
+  color: var(--hy-fg-secondary);
+}
+
+/* One mask cuts everything into dots, so each column only has to change height. */
+.hy-voice-wave__dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--hy-columns) * var(--hy-wave-cell));
+  height: calc(var(--hy-wave-rows) * var(--hy-wave-cell));
+  overflow: hidden;
+  background-color: color-mix(in srgb, var(--hy-wave-color) 13%, transparent);
+  -webkit-mask: radial-gradient(circle, #000 34%, transparent 40%) 0 0 / var(--hy-wave-cell)
+    var(--hy-wave-cell);
+  mask: radial-gradient(circle, #000 34%, transparent 40%) 0 0 / var(--hy-wave-cell)
+    var(--hy-wave-cell);
+}
+
+.hy-voice-wave__dots > span {
+  flex: 0 0 var(--hy-wave-cell);
+  height: calc(var(--hy-wave-cell) + var(--hy-level, 0) * 8 * var(--hy-wave-cell));
+  background-color: var(--hy-wave-color);
+}
+
+.hy-voice-wave[data-state='idle'] {
+  --hy-wave-color: var(--hy-fg-muted);
+}
+
+.hy-voice-wave[data-state='idle'] .hy-voice-wave__dots > span {
+  opacity: 0.45;
+}
+
+.hy-voice-wave:is([data-state='listening'], [data-state='speaking']):not([data-live])
+  .hy-voice-wave__dots
+  > span {
+  animation: hy-wave-talk 1.3s ease-in-out infinite;
+  animation-delay: calc(var(--hy-offset) * 110ms - 5s);
+}
+
+.hy-voice-wave[data-state='speaking']:not([data-live]) .hy-voice-wave__dots > span {
+  animation-duration: 0.9s;
+}
+
+.hy-voice-wave[data-state='thinking'] .hy-voice-wave__dots > span {
+  height: calc(3 * var(--hy-wave-cell));
+  opacity: 0.12;
+  animation: hy-wave-think 1.5s linear infinite;
+  animation-delay: calc(var(--hy-offset) * 90ms - 5s);
+}
+
+.hy-voice-wave__label {
+  font-weight: var(--hy-font-weight-medium);
+}
+
+/* Heights change in steps of two cells, so a dot is never cut in half. */
+@keyframes hy-wave-talk {
+  0% {
+    height: calc(var(--hy-wave-cell) * 1);
+    animation-timing-function: steps(3, jump-end);
+  }
+  35% {
+    height: calc(var(--hy-wave-cell) * 7);
+    animation-timing-function: steps(2, jump-end);
+  }
+  60% {
+    height: calc(var(--hy-wave-cell) * 3);
+    animation-timing-function: steps(1, jump-end);
+  }
+  75% {
+    height: calc(var(--hy-wave-cell) * 5);
+    animation-timing-function: steps(2, jump-end);
+  }
+  100% {
+    height: calc(var(--hy-wave-cell) * 1);
+  }
+}
+
+@keyframes hy-wave-think {
+  0% {
+    opacity: 1;
+  }
+  60%,
+  100% {
+    opacity: 0.12;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hy-voice-wave .hy-voice-wave__dots > span {
+    animation: none !important;
+  }
+  .hy-voice-wave:not([data-live], [data-state='idle']) .hy-voice-wave__dots > span {
+    height: calc(3 * var(--hy-wave-cell));
+    opacity: 1;
+  }
+}

@@ -13,6 +13,7 @@ import {
 import { useRouter } from 'next/navigation';
 import { COMPONENTS_META } from '@/data/components-meta';
 import { DOCS_LINKS } from '@/data/docs-nav';
+import { SEARCH_TERMS } from '@/data/search-terms';
 
 /** Loaded the first time someone searches, along with the text it searches through. */
 export default function SearchDialog({
@@ -60,7 +61,11 @@ export default function SearchDialog({
             <CommandItem
               key={item.slug}
               value={item.name}
-              keywords={[item.category, item.description]}
+              keywords={[
+                item.category,
+                item.description,
+                ...(SEARCH_TERMS[item.slug]?.terms ?? []),
+              ]}
               onSelect={() => go(`/components/${item.slug}`)}
             >
               <span>{item.name}</span>
@@ -84,7 +89,7 @@ export default function SearchDialog({
             value="Copy install command"
             onSelect={() =>
               copyText(
-                async () => 'pnpm add @heyomyui/ui @heyomyui/themes',
+                async () => 'npm install @heyomyui/ui @heyomyui/themes',
                 'Copied install command',
               )
             }

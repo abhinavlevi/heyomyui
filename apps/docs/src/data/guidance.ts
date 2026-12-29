@@ -22,6 +22,67 @@ const DIALOG_KEYS: Array<[string, string]> = [
 ];
 
 export const GUIDANCE: Record<string, Guidance> = {
+  'agent-graph': {
+    use: ['More than one agent works on a task.', 'People ask which agent is holding things up.'],
+    instead: [{ when: 'One agent works through steps in order', use: 'agent-plan' }],
+    related: ['run-timeline', 'agent-status', 'agent-plan'],
+  },
+  'run-timeline': {
+    use: ['You need to find the slow or failed step.', 'Steps overlap in time.'],
+    instead: [{ when: 'People only need to know what is left', use: 'agent-plan' }],
+    keys: [
+      ['Tab', 'Moves between steps, when they can be opened'],
+      ['Enter or Space', 'Opens a step, or folds the ones inside it'],
+    ],
+    related: ['agent-graph', 'dot-chart', 'tool-call'],
+  },
+  'agent-question': {
+    use: ['A wrong guess would waste work.', 'There are a few likely answers.'],
+    instead: [{ when: 'You need a yes or no before a tool runs', use: 'tool-call' }],
+    keys: [
+      ['1 to 9', 'Chooses that option'],
+      ['Up, Down', 'Moves between options, when only one can be chosen'],
+      ['Enter', 'Sends the answer'],
+    ],
+    related: ['tool-call', 'conversation', 'suggestions'],
+  },
+  'voice-wave': {
+    use: ['People talk to your agent.', 'They need to see that it can hear them.'],
+    instead: [{ when: 'The agent only reads and writes text', use: 'agent-status' }],
+    related: ['agent-status', 'conversation'],
+  },
+  'model-picker': {
+    use: ['People can choose the model.', 'The choice trades speed for quality.'],
+    instead: [{ when: 'The options are plain names', use: 'select' }],
+    keys: MENU_KEYS,
+    related: ['prompt-input', 'context-meter'],
+  },
+  terminal: {
+    use: ['An agent runs shell commands.', 'People need to check the output themselves.'],
+    instead: [{ when: 'The tool returns data, not text', use: 'tool-call' }],
+    keys: [['Up, Down', 'Scrolls the output, when it has focus']],
+    related: ['file-tree', 'diff-view', 'tool-call'],
+  },
+  'file-tree': {
+    use: ['An agent changed several files.', 'People open files one at a time.'],
+    instead: [{ when: 'Only one file changed', use: 'diff-view' }],
+    keys: [
+      ['Up, Down', 'Moves between rows'],
+      ['Right, Left', 'Opens and closes a folder, or moves in and out of it'],
+      ['Home, End', 'Moves to the first or last row'],
+      ['Enter or Space', 'Opens the file'],
+    ],
+    related: ['diff-view', 'terminal'],
+  },
+  'dot-chart': {
+    use: ['You show one number over time.', 'The trend matters more than exact values.'],
+    instead: [{ when: 'People compare many columns of data', use: 'data-table' }],
+    keys: [
+      ['Left, Right', 'Moves between bars'],
+      ['Home, End', 'Moves to the first or last bar'],
+    ],
+    related: ['progress', 'context-meter', 'data-table'],
+  },
   'prompt-input': {
     use: ['People write free text to an agent.', 'They need to stop a reply that is under way.'],
     instead: [{ when: 'The text is part of a form', use: 'textarea' }],

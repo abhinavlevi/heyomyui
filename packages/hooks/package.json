@@ -3,6 +3,23 @@
   "version": "0.1.0",
   "description": "SSR-safe React hooks for heyomyui",
   "license": "MIT",
+  "keywords": [
+    "react",
+    "hooks",
+    "ssr",
+    "typescript",
+    "heyomyui"
+  ],
+  "homepage": "https://github.com/abhinavlevi/heyomyui#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/abhinavlevi/heyomyui.git",
+    "directory": "packages/hooks"
+  },
+  "bugs": "https://github.com/abhinavlevi/heyomyui/issues",
+  "publishConfig": {
+    "access": "public"
+  },
   "sideEffects": false,
   "exports": {
     ".": {

@@ -6,12 +6,17 @@ import Link from 'next/link';
 import { useState } from 'react';
 import type { ComponentCategory } from '@/data/components-meta';
 import { ComponentPreview } from './ComponentPreview';
+import { POSTERS } from './GalleryPosters';
+
+const WIDE = new Set(['agent-graph', 'run-timeline', 'data-table']);
 
 export interface GalleryItem {
   slug: string;
   name: string;
   category: ComponentCategory;
   description: string;
+  /** Other names people search for. */
+  terms: string;
   size: string;
   preview: { name: string; width?: number };
 }
@@ -30,7 +35,7 @@ export function ComponentGallery({
   const matches = items.filter(
     (item) =>
       (!category || item.category === category) &&
-      `${item.name} ${item.description}`.toLowerCase().includes(needle),
+      `${item.name} ${item.description} ${item.terms}`.toLowerCase().includes(needle),
   );
 
   return (
@@ -69,10 +74,14 @@ export function ComponentGallery({
       ) : (
         <ul className="hy-gallery">
           {matches.map((item) => (
-            <li key={item.slug} className="hy-gallery__card">
+            <li
+              key={item.slug}
+              className="hy-gallery__card"
+              data-wide={WIDE.has(item.slug) || undefined}
+            >
               {/* Previews here are pictures of the component. The full page has the live one. */}
               <div className="hy-gallery__stage" inert>
-                <ComponentPreview slug={item.slug} {...item.preview} />
+                {POSTERS[item.slug] ?? <ComponentPreview slug={item.slug} {...item.preview} />}
               </div>
               <div className="hy-gallery__text">
                 <div className="hy-gallery__title">

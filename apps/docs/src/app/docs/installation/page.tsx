@@ -5,7 +5,7 @@ import { InstallTabs } from '@/components/InstallTabs';
 import { pageMetadata } from '@/lib/site';
 
 export const metadata = pageMetadata({
-  title: 'Installation',
+  title: 'Install heyomyui with npm, pnpm, yarn or bun',
   description:
     'Install heyomyui in a React or Next.js project with pnpm, npm, yarn or bun, then add the styles and ThemeProvider.',
   path: '/docs/installation',

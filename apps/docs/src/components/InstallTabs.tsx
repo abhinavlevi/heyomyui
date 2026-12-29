@@ -5,15 +5,15 @@ import { CodeBlock } from './CodeBlock';
 
 const PACKAGES = '@heyomyui/ui @heyomyui/themes';
 const COMMANDS = {
-  pnpm: `pnpm add ${PACKAGES}`,
   npm: `npm install ${PACKAGES}`,
+  pnpm: `pnpm add ${PACKAGES}`,
   yarn: `yarn add ${PACKAGES}`,
   bun: `bun add ${PACKAGES}`,
 };
 
 export function InstallTabs() {
   return (
-    <Tabs defaultValue="pnpm">
+    <Tabs defaultValue="npm">
       <TabsList variant="pill">
         {Object.keys(COMMANDS).map((name) => (
           <TabsTrigger key={name} value={name}>

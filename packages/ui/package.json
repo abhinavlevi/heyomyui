@@ -1,8 +1,37 @@
 {
   "name": "@heyomyui/ui",
   "version": "0.1.0",
-  "description": "Production-grade, accessible React component library with zero mandatory Tailwind dependency",
+  "description": "React components for AI agents: chat, tool approval, run traces, multi-agent graphs and diffs, plus accessible everyday parts. No Tailwind needed.",
   "license": "MIT",
+  "keywords": [
+    "react",
+    "react-components",
+    "ui",
+    "component-library",
+    "ai",
+    "ai-agents",
+    "agent-ui",
+    "chat-ui",
+    "llm",
+    "human-in-the-loop",
+    "tool-calling",
+    "streaming",
+    "diff-viewer",
+    "observability",
+    "accessibility",
+    "design-system",
+    "typescript"
+  ],
+  "homepage": "https://github.com/abhinavlevi/heyomyui#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/abhinavlevi/heyomyui.git",
+    "directory": "packages/ui"
+  },
+  "bugs": "https://github.com/abhinavlevi/heyomyui/issues",
+  "publishConfig": {
+    "access": "public"
+  },
   "sideEffects": [
     "**/*.css"
   ],

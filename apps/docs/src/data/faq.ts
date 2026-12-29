@@ -14,6 +14,16 @@ export const FAQ = [
       'All of them. The components only render the state you pass in, and never call a model or need an API key. You connect your own provider, SDK or backend.',
   },
   {
+    question: 'Which languages and frameworks can I use?',
+    answer:
+      'The components are for React 18.2 and newer, in TypeScript or JavaScript. They are tested with Next.js and Vite, and install with npm, pnpm, yarn or bun. Your backend can be in any language, such as Python or Go. Vue, Svelte, Angular and React Native are not supported.',
+  },
+  {
+    question: 'Can my coding agent use it?',
+    answer:
+      'Yes. Run npx heyomyui init, and it installs the packages, adds notes for your agent and connects an MCP server. Claude Code, Cursor and other agents can then search components and read their real props and examples.',
+  },
+  {
     question: 'Do I need Tailwind CSS?',
     answer:
       'No. Styles ship as plain CSS built on --hy-* custom properties. If your project already uses Tailwind, the two work side by side.',

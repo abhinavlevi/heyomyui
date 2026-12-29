@@ -9,7 +9,7 @@ export const SITE_URL: string | null =
 export const SITE_NAME = 'heyomyui';
 export const SITE_TITLE = 'heyomyui: React components for AI agent interfaces';
 export const SITE_DESCRIPTION =
-  'Open-source, accessible React components for AI agent products. Tool approvals, plans, streaming text and diffs, plus the buttons, dialogs and tables every app needs.';
+  'Open-source React components for AI agents: chat, tool approvals, run traces, multi-agent graphs and diffs, plus everyday parts. Accessible, no Tailwind needed.';
 
 export function pageMetadata(page: {
   title: string;
@@ -20,6 +20,12 @@ export function pageMetadata(page: {
   return {
     title: page.title,
     description: page.description,
+    openGraph: {
+      type: 'website',
+      siteName: SITE_NAME,
+      locale: 'en_US',
+      ...(SITE_URL ? { url: page.path } : {}),
+    },
     alternates: {
       // A canonical that points at localhost would tell search engines to drop the page.
       ...(SITE_URL ? { canonical: page.path } : {}),

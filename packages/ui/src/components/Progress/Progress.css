@@ -41,6 +41,20 @@
   height: 0.25rem;
 }
 
+.hy-progress--dots .hy-progress__track {
+  --hy-progress-cell: 10px;
+  height: var(--hy-progress-cell);
+  border-radius: 0;
+  -webkit-mask: radial-gradient(circle, #000 34%, transparent 40%) 0 0 / var(--hy-progress-cell)
+    var(--hy-progress-cell);
+  mask: radial-gradient(circle, #000 34%, transparent 40%) 0 0 / var(--hy-progress-cell)
+    var(--hy-progress-cell);
+}
+
+.hy-progress--dots.hy-progress--sm .hy-progress__track {
+  --hy-progress-cell: 7px;
+}
+
 .hy-progress__bar {
   height: 100%;
   border-radius: inherit;

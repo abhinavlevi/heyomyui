@@ -1,0 +1,82 @@
+.hy-dot-chart {
+  width: 100%;
+  font-family: var(--hy-font-sans);
+  font-size: var(--hy-text-sm);
+  color: var(--hy-fg-secondary);
+}
+
+.hy-dot-chart__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--hy-space-1) var(--hy-space-3);
+  margin-bottom: var(--hy-space-3);
+}
+
+.hy-dot-chart__readout {
+  font-size: var(--hy-text-xs);
+  color: var(--hy-fg-muted);
+}
+
+.hy-dot-chart__readout strong {
+  margin-right: var(--hy-space-1);
+  font-size: var(--hy-text-xl);
+  font-weight: var(--hy-font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--hy-tracking-tight);
+  color: var(--hy-fg-primary);
+}
+
+.hy-dot-chart__plot {
+  border-radius: var(--hy-radius-sm);
+  cursor: default;
+}
+
+.hy-dot-chart__plot:focus-visible {
+  outline: 2px solid var(--hy-focus-ring);
+  outline-offset: 4px;
+}
+
+.hy-dot-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hy-dot-chart__target {
+  fill: transparent;
+}
+
+.hy-dot-chart__dot {
+  fill: var(--hy-fg-muted);
+  opacity: 0.16;
+  pointer-events: none;
+  transition:
+    fill var(--hy-duration-fast) var(--hy-ease-standard),
+    opacity var(--hy-duration-fast) var(--hy-ease-standard);
+}
+
+.hy-dot-chart__dot[data-lit] {
+  fill: var(--hy-accent);
+  opacity: 0.45;
+}
+
+[data-active] > .hy-dot-chart__dot[data-lit] {
+  opacity: 1;
+}
+
+.hy-dot-chart__ends {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--hy-space-3);
+  margin-top: var(--hy-space-2);
+  font-size: var(--hy-text-xs);
+  color: var(--hy-fg-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hy-dot-chart__dot {
+    transition: none;
+  }
+}

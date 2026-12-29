@@ -3,6 +3,23 @@
   "version": "0.1.0",
   "description": "Design tokens and CSS custom properties for heyomyui",
   "license": "MIT",
+  "keywords": [
+    "design-tokens",
+    "css-variables",
+    "css-custom-properties",
+    "dark-mode",
+    "heyomyui"
+  ],
+  "homepage": "https://github.com/abhinavlevi/heyomyui#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/abhinavlevi/heyomyui.git",
+    "directory": "packages/tokens"
+  },
+  "bugs": "https://github.com/abhinavlevi/heyomyui/issues",
+  "publishConfig": {
+    "access": "public"
+  },
   "sideEffects": [
     "**/*.css"
   ],

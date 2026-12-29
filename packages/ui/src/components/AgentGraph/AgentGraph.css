@@ -1,0 +1,141 @@
+.hy-agent-graph {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: var(--hy-radius-xl);
+  font-family: var(--hy-font-sans);
+  color: var(--hy-fg-primary);
+}
+
+.hy-agent-graph:focus-visible {
+  outline: 2px solid var(--hy-focus-ring);
+  outline-offset: 2px;
+}
+
+.hy-agent-graph__canvas {
+  position: relative;
+}
+
+.hy-agent-graph__lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hy-agent-graph__lines path {
+  fill: none;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Lines are rows of dots, like the rest of the agent parts. */
+.hy-agent-graph__line {
+  stroke: var(--hy-border-strong);
+  stroke-width: 2.5;
+  stroke-dasharray: 0 8;
+}
+
+.hy-agent-graph__flow {
+  stroke: var(--hy-accent-text);
+  stroke-width: 5;
+  stroke-dasharray: 0 32;
+  animation: hy-graph-flow 1.1s linear infinite;
+}
+
+.hy-agent-graph__nodes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hy-agent-graph__nodes > li {
+  position: absolute;
+  width: 10rem;
+  transform: translate(-50%, -50%);
+}
+
+.hy-agent-graph__node {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--hy-space-0_5) var(--hy-space-2);
+  width: 100%;
+  padding: var(--hy-space-2_5) var(--hy-space-3);
+  border: 1px solid var(--hy-border-default);
+  border-radius: var(--hy-radius-lg);
+  background-color: var(--hy-bg-elevated);
+  box-shadow: var(--hy-shadow-sm);
+  font: inherit;
+  font-size: var(--hy-text-sm);
+  color: inherit;
+  text-align: left;
+  transition:
+    border-color var(--hy-duration-fast) var(--hy-ease-standard),
+    box-shadow var(--hy-duration-fast) var(--hy-ease-standard);
+}
+
+button.hy-agent-graph__node {
+  cursor: pointer;
+}
+
+button.hy-agent-graph__node:hover {
+  border-color: var(--hy-border-strong);
+  box-shadow: var(--hy-shadow-md);
+}
+
+button.hy-agent-graph__node:focus-visible {
+  outline: none;
+  box-shadow: var(--hy-shadow-focus);
+}
+
+.hy-agent-graph__node:is(
+  [data-state='thinking'],
+  [data-state='searching'],
+  [data-state='writing']
+) {
+  border-color: color-mix(in srgb, var(--hy-accent-text) 55%, transparent);
+}
+
+.hy-agent-graph__node[data-state='waiting'] {
+  border-color: var(--hy-warning);
+}
+
+.hy-agent-graph__node[data-state='error'] {
+  border-color: var(--hy-danger);
+}
+
+.hy-agent-graph__node:is([aria-pressed='true'], [data-selected]) {
+  border-color: var(--hy-accent);
+  box-shadow: 0 0 0 1px var(--hy-accent);
+}
+
+.hy-agent-graph__name {
+  overflow: hidden;
+  font-weight: var(--hy-font-weight-semibold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hy-agent-graph__detail {
+  grid-column: 1 / -1;
+  overflow: hidden;
+  font-size: var(--hy-text-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--hy-fg-muted);
+}
+
+@keyframes hy-graph-flow {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hy-agent-graph__flow {
+    animation: none;
+  }
+  .hy-agent-graph__node {
+    transition: none;
+  }
+}

@@ -1,8 +1,27 @@
 {
   "name": "@heyomyui/themes",
   "version": "0.1.0",
-  "description": "Light and dark theming and SSR-safe ThemeProvider for heyomyui",
+  "description": "Light and dark themes with an SSR-safe ThemeProvider for heyomyui React components",
   "license": "MIT",
+  "keywords": [
+    "react",
+    "theme",
+    "dark-mode",
+    "design-tokens",
+    "css-variables",
+    "ssr",
+    "heyomyui"
+  ],
+  "homepage": "https://github.com/abhinavlevi/heyomyui#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/abhinavlevi/heyomyui.git",
+    "directory": "packages/themes"
+  },
+  "bugs": "https://github.com/abhinavlevi/heyomyui/issues",
+  "publishConfig": {
+    "access": "public"
+  },
   "sideEffects": [
     "**/*.css"
   ],

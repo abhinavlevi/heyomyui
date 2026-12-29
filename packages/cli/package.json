@@ -1,0 +1,42 @@
+{
+  "name": "heyomyui",
+  "version": "0.1.0",
+  "description": "Set up heyomyui in a React app, and give coding agents its docs through an MCP server",
+  "license": "MIT",
+  "keywords": [
+    "heyomyui",
+    "mcp",
+    "mcp-server",
+    "coding-agent",
+    "ai-agents",
+    "react",
+    "cli",
+    "component-library"
+  ],
+  "homepage": "https://github.com/abhinavlevi/heyomyui#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/abhinavlevi/heyomyui.git",
+    "directory": "packages/cli"
+  },
+  "bugs": "https://github.com/abhinavlevi/heyomyui/issues",
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "bin": {
+    "heyomyui": "bin/heyomyui.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "data"
+  ],
+  "engines": {
+    "node": ">=18.17"
+  },
+  "scripts": {
+    "docs": "pnpm --filter @heyomyui/ui exec tsx --tsconfig ../../apps/docs/tsconfig.json ../../apps/docs/scripts/agent-docs.ts",
+    "test": "node --test"
+  }
+}

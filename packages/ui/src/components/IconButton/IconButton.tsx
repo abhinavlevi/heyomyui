@@ -1,10 +1,10 @@
 'use client';
 
 import { cva, type VariantProps } from 'class-variance-authority';
-import { Loader2 } from 'lucide-react';
 import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
 import { blockEvent } from '../../utils/blockEvent';
 import { cx } from '../../utils/cx';
+import { DotLoader } from '../../utils/DotLoader';
 import { buttonVariants } from '../Button/Button';
 
 export const iconButtonSizeVariants = cva('hy-icon-btn', {
@@ -56,7 +56,7 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(
         {...(loading && { 'aria-disabled': true, onClickCapture: blockEvent })}
       >
         <span className="hy-btn__icon" aria-hidden="true">
-          {loading ? <Loader2 size={16} className="hy-animate-spin" /> : icon}
+          {loading ? <DotLoader /> : icon}
         </span>
       </button>
     );

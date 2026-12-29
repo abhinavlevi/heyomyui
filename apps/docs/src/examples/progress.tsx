@@ -30,3 +30,13 @@ export function Tones() {
     </>
   );
 }
+
+/** Made of dots | look="dots" splits the bar into cells. It suits wide spaces. | 420 */
+export function Dots() {
+  return (
+    <>
+      <Progress look="dots" label="Training" value={64} showLabel />
+      <Progress look="dots" tone="success" label="Evaluation" value={92} showLabel />
+    </>
+  );
+}

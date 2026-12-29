@@ -1,4 +1,6 @@
 .hy-btn {
+  /* A lit top edge gives solid buttons some depth. */
+  --hy-btn-edge: inset 0 1px 0 rgba(255, 255, 255, 0.22);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -24,6 +26,9 @@
 
 .hy-btn:focus-visible {
   outline: none;
+}
+
+.hy-btn.hy-btn:focus-visible:not(:disabled) {
   box-shadow: var(--hy-shadow-focus);
 }
 
@@ -72,11 +77,16 @@
 .hy-btn--primary {
   background-color: var(--hy-accent);
   color: var(--hy-accent-fg);
-  box-shadow: var(--hy-shadow-xs);
+  box-shadow:
+    var(--hy-btn-edge),
+    0 1px 2px color-mix(in srgb, var(--hy-accent) 45%, transparent);
 }
 
 .hy-btn--primary:hover:not(:disabled) {
   background-color: var(--hy-accent-hover);
+  box-shadow:
+    var(--hy-btn-edge),
+    0 4px 14px -2px color-mix(in srgb, var(--hy-accent) 50%, transparent);
 }
 
 .hy-btn--primary:active:not(:disabled) {
@@ -95,9 +105,10 @@
 }
 
 .hy-btn--outline {
-  background-color: transparent;
+  background-color: var(--hy-bg-elevated);
   color: var(--hy-fg-primary);
   border-color: var(--hy-border-default);
+  box-shadow: var(--hy-shadow-xs);
 }
 
 .hy-btn--outline:hover:not(:disabled) {
@@ -119,7 +130,7 @@
 .hy-btn--danger {
   background-color: color-mix(in srgb, var(--hy-danger) 88%, #000);
   color: var(--hy-danger-fg);
-  box-shadow: var(--hy-shadow-xs);
+  box-shadow: var(--hy-btn-edge), var(--hy-shadow-xs);
 }
 
 .hy-btn--danger:hover:not(:disabled) {

@@ -4,7 +4,7 @@ import { useCopyToClipboard } from '@heyomyui/hooks';
 import { IconButton } from '@heyomyui/ui';
 import { Check, Copy } from 'lucide-react';
 
-const COMMAND = 'pnpm add @heyomyui/ui @heyomyui/themes';
+const COMMAND = 'npm install @heyomyui/ui @heyomyui/themes';
 
 export function InstallCommandPill() {
   const { copied, copy } = useCopyToClipboard();

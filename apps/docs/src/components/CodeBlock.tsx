@@ -3,7 +3,7 @@ import { CopyButton } from './CopyButton';
 
 export interface CodeBlockProps {
   code: string;
-  language?: 'tsx' | 'bash' | 'css' | 'md';
+  language?: 'tsx' | 'bash' | 'css' | 'md' | 'json' | 'python';
   /** Shown instead of the language, such as a file name. */
   title?: string;
 }

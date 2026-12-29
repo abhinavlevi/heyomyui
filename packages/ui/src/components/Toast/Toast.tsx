@@ -2,9 +2,10 @@
 
 import * as ToastPrimitive from '@radix-ui/react-toast';
 import { cva, type VariantProps } from 'class-variance-authority';
-import { CircleAlert, CircleCheck, Loader2, TriangleAlert, X } from 'lucide-react';
+import { CircleAlert, CircleCheck, TriangleAlert, X } from 'lucide-react';
 import { forwardRef, type ComponentPropsWithoutRef, type ElementRef } from 'react';
 import { cx } from '../../utils/cx';
+import { DotLoader } from '../../utils/DotLoader';
 import { buttonVariants } from '../Button/Button';
 import { useToast, type ToastMessage } from './store';
 
@@ -109,7 +110,7 @@ const TOAST_ICONS = {
   success: CircleCheck,
   warning: TriangleAlert,
   danger: CircleAlert,
-  loading: Loader2,
+  loading: DotLoader,
 };
 
 function ToastIcon({ variant }: Pick<ToastMessage, 'variant'>) {
@@ -117,7 +118,7 @@ function ToastIcon({ variant }: Pick<ToastMessage, 'variant'>) {
   const Icon = TOAST_ICONS[variant];
   return (
     <span className="hy-toast__icon" aria-hidden="true">
-      <Icon size={18} className={variant === 'loading' ? 'hy-animate-spin' : undefined} />
+      <Icon size={18} />
     </span>
   );
 }
